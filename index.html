@@ -1,0 +1,4028 @@
+# SWIS-BAKERY
+We offer fresh cakes, pastries, cookies, and breads, along with customized cakes, event catering, and home delivery services. Our goal is to provide quality products and excellent customer service.
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Premium bakery, customized cakes, baking academy, catering and home delivery.">
+<title>Swis | Bakery & Academy</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+
+<style>
+:root {
+--cream:#fff9f1;
+--white:#ffffff;
+--brown:#4c2e25;
+--brown2:#714b3b;
+--pink:#f3d6d0;
+--gold:#c3945c;
+--text:#30231f;
+--muted:#8a7770;
+--border:#eddfd4;
+--shadow:0 12px 40px rgba(76,46,37,.09);
+--radius:16px;
+}
+
+* {
+margin:0;
+padding:0;
+box-sizing:border-box;
+scroll-behavior:smooth;
+}
+
+body {
+font-family:'DM Sans',sans-serif;
+background:var(--cream);
+color:var(--text);
+overflow-x:hidden;
+}
+
+button,input,textarea,select {
+font-family:inherit;
+}
+
+button {
+cursor:pointer;
+}
+
+a {
+text-decoration:none;
+color:inherit;
+}
+
+img {
+max-width:100%;
+display:block;
+}
+
+.container {
+width:90%;
+max-width:1300px;
+margin:auto;
+}
+
+.topbar {
+background:var(--brown);
+color:white;
+padding:10px 0;
+font-size:12px;
+text-align:center;
+letter-spacing:1px;
+}
+
+.topbar span {
+color:#f1c98d;
+}
+
+.header {
+background:white;
+position:sticky;
+top:0;
+z-index:1000;
+box-shadow:0 3px 20px rgba(0,0,0,.05);
+}
+
+.navbar {
+height:85px;
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:25px;
+}
+
+.brand {
+font-family:'Playfair Display',serif;
+font-size:30px;
+font-weight:800;
+color:var(--brown);
+white-space:nowrap;
+}
+
+.brand span {
+color:var(--gold);
+}
+
+.nav-links {
+display:flex;
+align-items:center;
+gap:22px;
+}
+
+.nav-links a {
+font-size:12px;
+font-weight:600;
+transition:.3s;
+}
+
+.nav-links a:hover {
+color:var(--gold);
+}
+
+.nav-actions {
+display:flex;
+align-items:center;
+gap:12px;
+}
+
+.icon-btn {
+border:1px solid var(--border);
+background:white;
+width:42px;
+height:42px;
+border-radius:50%;
+font-size:17px;
+}
+
+.primary-btn {
+background:var(--brown);
+color:white;
+padding:13px 24px;
+border:0;
+border-radius:30px;
+font-weight:700;
+transition:.3s;
+}
+
+.primary-btn:hover {
+background:var(--gold);
+transform:translateY(-2px);
+}
+
+.secondary-btn {
+background:transparent;
+color:var(--brown);
+border:1px solid var(--brown);
+padding:12px 23px;
+border-radius:30px;
+font-weight:600;
+}
+
+.menu-toggle {
+display:none;
+font-size:25px;
+background:none;
+border:0;
+}
+
+.hero {
+min-height:650px;
+display:flex;
+align-items:center;
+background:
+linear-gradient(90deg,rgba(255,249,241,.97),rgba(255,249,241,.15)),
+url('https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=1800') center/cover;
+}
+
+.hero-content {
+max-width:650px;
+padding:80px 0;
+}
+
+.eyebrow {
+color:var(--gold);
+font-weight:700;
+font-size:12px;
+letter-spacing:4px;
+text-transform:uppercase;
+}
+
+.hero h1 {
+font-family:'Playfair Display',serif;
+font-size:clamp(45px,7vw,83px);
+line-height:1.08;
+color:var(--brown);
+margin:22px 0;
+}
+
+.hero h1 em {
+color:var(--gold);
+font-weight:500;
+}
+
+.hero p {
+font-size:15px;
+line-height:2;
+max-width:520px;
+color:var(--muted);
+margin-bottom:30px;
+}
+
+.hero-buttons {
+display:flex;
+gap:15px;
+flex-wrap:wrap;
+}
+
+.hero-stats {
+display:flex;
+gap:45px;
+margin-top:55px;
+}
+
+.stat strong {
+display:block;
+font-family:'Playfair Display',serif;
+font-size:27px;
+color:var(--brown);
+}
+
+.stat span {
+font-size:11px;
+color:var(--muted);
+}
+
+.section {
+padding:95px 0;
+}
+
+.section-white {
+background:white;
+}
+
+.section-pink {
+background:#f8eae5;
+}
+
+.section-heading {
+text-align:center;
+max-width:650px;
+margin:0 auto 45px;
+}
+
+.section-heading h2 {
+font-family:'Playfair Display',serif;
+font-size:clamp(32px,4vw,47px);
+color:var(--brown);
+margin:13px 0;
+}
+
+.section-heading p {
+font-size:14px;
+color:var(--muted);
+line-height:1.8;
+}
+
+.category-grid {
+display:grid;
+grid-template-columns:repeat(6,1fr);
+gap:18px;
+}
+
+.category-card {
+background:var(--cream);
+border-radius:var(--radius);
+text-align:center;
+padding:25px 12px;
+transition:.3s;
+border:1px solid transparent;
+}
+
+.category-card:hover {
+transform:translateY(-7px);
+border-color:var(--gold);
+box-shadow:var(--shadow);
+}
+
+.category-icon {
+font-size:38px;
+margin-bottom:12px;
+}
+
+.category-card h3 {
+font-size:13px;
+color:var(--brown);
+}
+
+.category-card p {
+font-size:10px;
+color:var(--muted);
+margin-top:6px;
+}
+
+.toolbar {
+display:flex;
+justify-content:space-between;
+align-items:center;
+flex-wrap:wrap;
+gap:15px;
+margin-bottom:30px;
+}
+
+.search-box {
+display:flex;
+border:1px solid var(--border);
+background:white;
+border-radius:30px;
+padding:5px 15px;
+width:260px;
+}
+
+.search-box input {
+border:0;
+outline:0;
+width:100%;
+padding:8px;
+}
+
+.filters {
+display:flex;
+flex-wrap:wrap;
+gap:8px;
+}
+
+.filter-btn {
+padding:9px 17px;
+border:1px solid var(--border);
+background:white;
+border-radius:30px;
+font-size:11px;
+}
+
+.filter-btn.active,
+.filter-btn:hover {
+background:var(--brown);
+color:white;
+}
+
+.product-grid {
+display:grid;
+grid-template-columns:repeat(4,1fr);
+gap:24px;
+}
+
+.product-card {
+background:white;
+border-radius:var(--radius);
+overflow:hidden;
+box-shadow:0 5px 20px rgba(0,0,0,.035);
+transition:.3s;
+position:relative;
+}
+
+.product-card:hover {
+transform:translateY(-7px);
+box-shadow:var(--shadow);
+}
+
+.product-image {
+height:235px;
+position:relative;
+overflow:hidden;
+}
+
+.product-image img {
+width:100%;
+height:100%;
+object-fit:cover;
+transition:.5s;
+}
+
+.product-card:hover .product-image img {
+transform:scale(1.07);
+}
+
+.product-label {
+position:absolute;
+top:14px;
+left:14px;
+background:white;
+padding:7px 12px;
+border-radius:20px;
+font-size:10px;
+font-weight:700;
+}
+
+.product-content {
+padding:19px;
+}
+
+.product-content h3 {
+font-family:'Playfair Display',serif;
+color:var(--brown);
+font-size:19px;
+}
+
+.product-description {
+font-size:11px;
+color:var(--muted);
+margin:8px 0 13px;
+line-height:1.7;
+}
+
+.product-bottom {
+display:flex;
+justify-content:space-between;
+align-items:center;
+}
+
+.product-price {
+color:var(--gold);
+font-weight:800;
+font-size:17px;
+}
+
+.add-cart {
+background:var(--brown);
+color:white;
+border:0;
+width:38px;
+height:38px;
+border-radius:50%;
+font-size:20px;
+}
+
+.add-cart:hover {
+background:var(--gold);
+}
+
+.rating {
+font-size:11px;
+color:#c28b3f;
+margin-top:8px;
+}
+
+.product-empty {
+display:none;
+grid-column:1/-1;
+text-align:center;
+padding:50px;
+color:var(--muted);
+}
+
+.promo {
+background:var(--brown);
+color:white;
+border-radius:25px;
+padding:60px;
+display:grid;
+grid-template-columns:1fr 1fr;
+align-items:center;
+gap:30px;
+overflow:hidden;
+}
+
+.promo h2 {
+font-family:'Playfair Display',serif;
+font-size:43px;
+margin:15px 0;
+}
+
+.promo p {
+color:#e6d2c6;
+font-size:14px;
+line-height:1.9;
+}
+
+.promo img {
+width:100%;
+height:300px;
+object-fit:cover;
+border-radius:15px;
+}
+
+.about-grid {
+display:grid;
+grid-template-columns:1fr 1fr;
+align-items:center;
+gap:60px;
+}
+
+.about-image img {
+width:100%;
+height:490px;
+object-fit:cover;
+border-radius:20px;
+}
+
+.about-content h2 {
+font-family:'Playfair Display',serif;
+font-size:45px;
+color:var(--brown);
+margin:18px 0;
+}
+
+.about-content p {
+font-size:14px;
+line-height:2;
+color:var(--muted);
+margin-bottom:15px;
+}
+
+.check-list {
+list-style:none;
+margin:22px 0;
+}
+
+.check-list li {
+padding:9px 0;
+font-size:13px;
+}
+
+.check-list li:before {
+content:"✓";
+color:var(--gold);
+font-weight:900;
+margin-right:12px;
+}
+
+.feature-grid {
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:22px;
+}
+
+.feature-card {
+background:white;
+padding:32px;
+border-radius:var(--radius);
+text-align:center;
+transition:.3s;
+}
+
+.feature-card:hover {
+transform:translateY(-5px);
+box-shadow:var(--shadow);
+}
+
+.feature-icon {
+font-size:40px;
+margin-bottom:18px;
+}
+
+.feature-card h3 {
+font-family:'Playfair Display',serif;
+font-size:22px;
+color:var(--brown);
+margin-bottom:12px;
+}
+
+.feature-card p {
+font-size:12px;
+line-height:1.9;
+color:var(--muted);
+}
+
+.feature-card strong {
+display:block;
+color:var(--gold);
+margin-top:15px;
+}
+
+.flavour-grid {
+display:grid;
+grid-template-columns:repeat(4,1fr);
+gap:15px;
+}
+
+.flavour-card {
+padding:20px;
+border-radius:12px;
+background:white;
+border:1px solid var(--border);
+display:flex;
+align-items:center;
+gap:13px;
+font-size:13px;
+font-weight:600;
+color:var(--brown);
+}
+
+.flavour-card span {
+font-size:27px;
+}
+
+.custom-layout {
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:40px;
+align-items:start;
+}
+
+.custom-preview {
+background:#f8eae5;
+padding:45px;
+border-radius:20px;
+text-align:center;
+}
+
+.custom-preview .cake {
+font-size:130px;
+margin:30px 0;
+}
+
+.custom-preview h3 {
+font-family:'Playfair Display',serif;
+font-size:27px;
+color:var(--brown);
+}
+
+.custom-form {
+background:white;
+padding:30px;
+border-radius:18px;
+box-shadow:var(--shadow);
+}
+
+.form-group {
+margin-bottom:18px;
+}
+
+.form-group label {
+display:block;
+font-size:12px;
+font-weight:700;
+margin-bottom:8px;
+color:var(--brown);
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+width:100%;
+padding:13px;
+border:1px solid var(--border);
+border-radius:8px;
+outline:none;
+background:white;
+font-size:13px;
+}
+
+.form-group textarea {
+min-height:100px;
+resize:vertical;
+}
+
+.service-grid {
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:22px;
+}
+
+.service-card {
+background:white;
+padding:30px;
+border-radius:18px;
+border:1px solid var(--border);
+transition:.3s;
+}
+
+.service-card:hover {
+transform:translateY(-6px);
+box-shadow:var(--shadow);
+}
+
+.service-card .emoji {
+font-size:43px;
+margin-bottom:18px;
+}
+
+.service-card h3 {
+font-family:'Playfair Display',serif;
+font-size:22px;
+color:var(--brown);
+margin-bottom:12px;
+}
+
+.service-card p {
+font-size:12px;
+line-height:1.9;
+color:var(--muted);
+}
+
+.service-card .price {
+color:var(--gold);
+font-weight:800;
+margin-top:15px;
+font-size:15px;
+}
+
+.course-grid {
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:24px;
+}
+
+.course-card {
+background:white;
+border-radius:18px;
+overflow:hidden;
+box-shadow:var(--shadow);
+}
+
+.course-card img {
+width:100%;
+height:220px;
+object-fit:cover;
+}
+
+.course-info {
+padding:25px;
+}
+
+.course-info h3 {
+font-family:'Playfair Display',serif;
+font-size:23px;
+color:var(--brown);
+margin-bottom:12px;
+}
+
+.course-info p {
+font-size:12px;
+line-height:1.8;
+color:var(--muted);
+}
+
+.course-price {
+font-size:20px;
+font-weight:800;
+color:var(--gold);
+margin:18px 0;
+}
+
+.gallery-grid {
+display:grid;
+grid-template-columns:repeat(4,1fr);
+grid-auto-rows:220px;
+gap:13px;
+}
+
+.gallery-grid img {
+width:100%;
+height:100%;
+object-fit:cover;
+border-radius:13px;
+transition:.3s;
+}
+
+.gallery-grid img:hover {
+transform:scale(1.03);
+}
+
+.delivery-layout {
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:45px;
+align-items:center;
+}
+
+.delivery-layout img {
+height:420px;
+width:100%;
+object-fit:cover;
+border-radius:20px;
+}
+
+.delivery-layout h2 {
+font-family:'Playfair Display',serif;
+font-size:43px;
+color:var(--brown);
+margin:15px 0;
+}
+
+.delivery-layout p {
+font-size:14px;
+line-height:1.9;
+color:var(--muted);
+}
+
+.testimonial-grid {
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:20px;
+}
+
+.testimonial {
+background:white;
+padding:30px;
+border-radius:16px;
+box-shadow:var(--shadow);
+}
+
+.testimonial .stars {
+color:var(--gold);
+margin-bottom:15px;
+}
+
+.testimonial p {
+font-size:13px;
+line-height:1.9;
+color:var(--muted);
+}
+
+.testimonial h4 {
+margin-top:20px;
+color:var(--brown);
+}
+
+.faq-list {
+max-width:800px;
+margin:auto;
+}
+
+.faq-item {
+background:white;
+border-radius:10px;
+margin-bottom:12px;
+border:1px solid var(--border);
+overflow:hidden;
+}
+
+.faq-question {
+padding:20px;
+display:flex;
+justify-content:space-between;
+cursor:pointer;
+font-weight:700;
+font-size:14px;
+}
+
+.faq-answer {
+display:none;
+padding:0 20px 20px;
+font-size:13px;
+line-height:1.8;
+color:var(--muted);
+}
+
+.booking-wrap {
+max-width:750px;
+margin:auto;
+background:white;
+padding:35px;
+border-radius:20px;
+box-shadow:var(--shadow);
+}
+
+.booking-wrap input,
+.booking-wrap textarea,
+.booking-wrap select {
+width:100%;
+padding:14px;
+border:1px solid var(--border);
+border-radius:8px;
+margin-bottom:15px;
+outline:none;
+}
+
+.booking-wrap textarea {
+min-height:120px;
+}
+
+.contact-grid {
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:35px;
+}
+
+.contact-info {
+background:var(--brown);
+color:white;
+padding:40px;
+border-radius:20px;
+}
+
+.contact-info h3 {
+font-family:'Playfair Display',serif;
+font-size:30px;
+margin-bottom:20px;
+}
+
+.contact-info p {
+font-size:13px;
+line-height:2.7;
+color:#eadbd2;
+}
+
+.contact-form {
+background:white;
+padding:35px;
+border-radius:20px;
+box-shadow:var(--shadow);
+}
+
+.contact-form input,
+.contact-form textarea {
+width:100%;
+padding:13px;
+margin-bottom:14px;
+border:1px solid var(--border);
+border-radius:8px;
+}
+
+.contact-form textarea {
+height:120px;
+}
+
+.newsletter {
+background:var(--pink);
+padding:55px 20px;
+text-align:center;
+}
+
+.newsletter h2 {
+font-family:'Playfair Display',serif;
+font-size:35px;
+color:var(--brown);
+margin-bottom:12px;
+}
+
+.newsletter p {
+font-size:13px;
+color:var(--muted);
+margin-bottom:20px;
+}
+
+.newsletter-form {
+display:flex;
+max-width:500px;
+margin:auto;
+background:white;
+padding:6px;
+border-radius:40px;
+}
+
+.newsletter-form input {
+flex:1;
+border:0;
+outline:0;
+padding:12px;
+min-width:0;
+border-radius:30px;
+}
+
+.footer {
+background:#30201b;
+color:white;
+padding:70px 0 25px;
+}
+
+.footer-grid {
+display:grid;
+grid-template-columns:2fr 1fr 1fr 1fr;
+gap:35px;
+margin-bottom:45px;
+}
+
+.footer h3 {
+font-family:'Playfair Display',serif;
+margin-bottom:20px;
+font-size:22px;
+}
+
+.footer p,
+.footer a {
+font-size:12px;
+line-height:2.5;
+color:#d7c6bd;
+display:block;
+}
+
+.footer a:hover {
+color:var(--gold);
+}
+
+.footer-bottom {
+border-top:1px solid #604b41;
+padding-top:25px;
+text-align:center;
+font-size:11px;
+color:#d7c6bd;
+}
+
+.cart-drawer {
+position:fixed;
+top:0;
+right:-450px;
+width:400px;
+max-width:100%;
+height:100vh;
+background:white;
+z-index:3000;
+padding:25px;
+box-shadow:-10px 0 35px #0002;
+transition:.4s;
+overflow:auto;
+}
+
+.cart-drawer.open {
+right:0;
+}
+
+.cart-head {
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding-bottom:20px;
+border-bottom:1px solid var(--border);
+}
+
+.cart-head h2 {
+font-family:'Playfair Display',serif;
+color:var(--brown);
+}
+
+.cart-close {
+border:0;
+background:none;
+font-size:28px;
+}
+
+.cart-line {
+display:grid;
+grid-template-columns:1fr auto;
+gap:10px;
+padding:17px 0;
+border-bottom:1px solid var(--border);
+font-size:12px;
+}
+
+.cart-line strong {
+display:block;
+color:var(--brown);
+margin-bottom:5px;
+}
+
+.quantity-control {
+display:flex;
+align-items:center;
+gap:8px;
+margin-top:8px;
+}
+
+.quantity-control button {
+border:1px solid var(--border);
+background:white;
+width:25px;
+height:25px;
+border-radius:5px;
+}
+
+.remove-item {
+background:none;
+border:0;
+color:#b24b4b;
+font-size:11px;
+margin-top:5px;
+}
+
+.cart-total {
+display:flex;
+justify-content:space-between;
+padding:25px 0;
+font-weight:800;
+font-size:18px;
+}
+
+.checkout-btn {
+width:100%;
+}
+
+.cart-overlay {
+position:fixed;
+inset:0;
+background:#0006;
+z-index:2500;
+display:none;
+}
+
+.cart-overlay.show {
+display:block;
+}
+
+.toast {
+position:fixed;
+bottom:25px;
+right:25px;
+background:var(--brown);
+color:white;
+padding:16px 24px;
+border-radius:10px;
+z-index:5000;
+opacity:0;
+transform:translateY(20px);
+transition:.3s;
+pointer-events:none;
+}
+
+.toast.show {
+opacity:1;
+transform:translateY(0);
+}
+
+@media(max-width:1050px) {
+.nav-links {
+gap:12px;
+}
+.nav-links a {
+font-size:10px;
+}
+.category-grid {
+grid-template-columns:repeat(3,1fr);
+}
+.product-grid {
+grid-template-columns:repeat(3,1fr);
+}
+}
+
+@media(max-width:800px) {
+.menu-toggle {
+display:block;
+}
+.nav-links {
+display:none;
+position:absolute;
+top:85px;
+left:0;
+width:100%;
+background:white;
+padding:25px;
+flex-direction:column;
+align-items:flex-start;
+}
+.nav-links.open {
+display:flex;
+}
+.nav-actions .primary-btn {
+display:none;
+}
+.product-grid {
+grid-template-columns:repeat(2,1fr);
+}
+.about-grid,
+.promo,
+.custom-layout,
+.delivery-layout,
+.contact-grid {
+grid-template-columns:1fr;
+}
+.feature-grid,
+.service-grid,
+.course-grid,
+.testimonial-grid {
+grid-template-columns:repeat(2,1fr);
+}
+.flavour-grid {
+grid-template-columns:repeat(2,1fr);
+}
+.footer-grid {
+grid-template-columns:repeat(2,1fr);
+}
+}
+
+@media(max-width:520px) {
+.container {
+width:92%;
+}
+.section {
+padding:65px 0;
+}
+.product-grid,
+.feature-grid,
+.service-grid,
+.course-grid,
+.testimonial-grid {
+grid-template-columns:1fr;
+}
+.category-grid {
+grid-template-columns:repeat(2,1fr);
+}
+.gallery-grid {
+grid-template-columns:repeat(2,1fr);
+grid-auto-rows:160px;
+}
+.hero-stats {
+gap:20px;
+}
+.hero h1 {
+font-size:46px;
+}
+.promo {
+padding:30px;
+}
+.promo h2 {
+font-size:32px;
+}
+.about-content h2,
+.delivery-layout h2 {
+font-size:35px;
+}
+.footer-grid {
+grid-template-columns:1fr;
+}
+}
+</style>
+</head>
+
+<body>
+
+<div class="topbar">
+FREE DELIVERY ON SELECTED ORDERS | <span>Freshly Baked Every Day!</span>
+</div>
+
+<header class="header">
+<div class="container navbar">
+
+<a href="#home" class="brand">Sweet <span>Crumbs.</span></a>
+
+<button class="menu-toggle" id="menuToggle">☰</button>
+
+<nav class="nav-links" id="navLinks">
+<a href="#home">Home</a>
+<a href="#about">Our Story</a>
+<a href="#products">Shop</a>
+<a href="#custom">Custom Cakes</a>
+<a href="#services">Services</a>
+<a href="#academy">Academy</a>
+<a href="#gallery">Gallery</a>
+<a href="#contact">Contact</a>
+</nav>
+
+<div class="nav-actions">
+<button class="icon-btn" onclick="openCart()">🛒 <span id="cartCount">0</span></button>
+<button class="primary-btn" onclick="scrollToSection('booking')">Book Now</button>
+</div>
+
+</div>
+</header>
+
+<main>
+
+<section class="hero" id="home">
+<div class="container">
+<div class="hero-content">
+<div class="eyebrow">The Art Of Beautiful Baking</div>
+<h1>Made With Love.<br><em>Served With Joy.</em></h1>
+<p>
+Discover handcrafted cakes, freshly baked pastries,
+delightful desserts and professional baking experiences.
+From everyday treats to unforgettable celebrations,
+we make every moment sweeter.
+</p>
+
+<div class="hero-buttons">
+<button class="primary-btn" onclick="scrollToSection('products')">Explore Collection →</button>
+<button class="secondary-btn" onclick="scrollToSection('academy')">Learn Baking</button>
+</div>
+
+<div class="hero-stats">
+<div class="stat"><strong>50+</strong><span>Bakery Treats</span></div>
+<div class="stat"><strong>20+</strong><span>Cake Flavours</span></div>
+<div class="stat"><strong>100%</strong><span>Made With Love</span></div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="section section-white">
+<div class="container">
+<div class="section-heading">
+<div class="eyebrow">Find Your Favourite</div>
+<h2>Explore Our Collections</h2>
+<p>From classic bakery favourites to beautiful celebration cakes.</p>
+</div>
+
+<div class="category-grid">
+<div class="category-card" onclick="filterProducts('cakes')"><div class="category-icon">🎂</div><h3>Cakes</h3><p>Celebration favourites</p></div>
+<div class="category-card" onclick="filterProducts('pastries')"><div class="category-icon">🥐</div><h3>Pastries</h3><p>Freshly baked</p></div>
+<div class="category-card" onclick="filterProducts('cookies')"><div class="category-icon">🍪</div><h3>Cookies</h3><p>Sweet and crunchy</p></div>
+<div class="category-card" onclick="filterProducts('bread')"><div class="category-icon">🍞</div><h3>Breads</h3><p>Daily essentials</p></div>
+<div class="category-card" onclick="filterProducts('desserts')"><div class="category-icon">🍮</div><h3>Desserts</h3><p>Special treats</p></div>
+<div class="category-card" onclick="filterProducts('all')"><div class="category-icon">✨</div><h3>Everything</h3><p>Full collection</p></div>
+</div>
+</div>
+</section>
+
+<section class="section" id="products">
+<div class="container">
+<div class="section-heading">
+<div class="eyebrow">Fresh From Our Kitchen</div>
+<h2>Our Signature Collection</h2>
+<p>Explore our carefully prepared bakery products.</p>
+</div>
+
+<div class="toolbar">
+<div class="search-box">
+<span>⌕</span>
+<input type="search" id="productSearch" placeholder="Search bakery products...">
+</div>
+<div class="filters">
+<button class="filter-btn active" data-filter="all">All</button>
+<button class="filter-btn" data-filter="cakes">Cakes</button>
+<button class="filter-btn" data-filter="pastries">Pastries</button>
+<button class="filter-btn" data-filter="cookies">Cookies</button>
+<button class="filter-btn" data-filter="bread">Bread</button>
+<button class="filter-btn" data-filter="desserts">Desserts</button>
+</div>
+</div>
+
+<div class="product-grid" id="productGrid"></div>
+<div class="product-empty" id="emptyProducts">No matching products found.</div>
+
+</div>
+</section>
+
+<section class="section section-pink">
+<div class="container">
+<div class="promo">
+<div>
+<div class="eyebrow">Special Celebration Collection</div>
+<h2>Make Your Moments Unforgettable</h2>
+<p>Beautiful customized cakes for birthdays, weddings,
+anniversaries, graduations and every celebration worth remembering.</p>
+<br>
+<button class="primary-btn" onclick="scrollToSection('custom')">Design Your Cake →</button>
+</div>
+<img src="https://images.unsplash.com/photo-1535254973040-607b474cb50d?w=900" alt="Special celebration cake">
+</div>
+</div>
+</section>
+
+<section class="section" id="about">
+<div class="container about-grid">
+<div class="about-image">
+<img src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?w=900" alt="Bakery kitchen">
+</div>
+<div class="about-content">
+<div class="eyebrow">Our Story</div>
+<h2>Not Just A Bakery. A World Of Creativity.</h2>
+<p>
+We believe a bakery should be more than a place to purchase
+finished products. It should be a place where creativity,
+learning and beautiful experiences come together.
+</p>
+<p>
+We prepare delicious bakery items, create personalized cakes,
+organize special events and teach customers the art of baking.
+</p>
+<ul class="check-list">
+<li>Fresh bakery products and desserts</li>
+<li>Customized cakes and creative designs</li>
+<li>Professional baking classes</li>
+<li>Wedding and birthday catering</li>
+<li>Home delivery and special orders</li>
+</ul>
+<button class="primary-btn" onclick="scrollToSection('services')">Discover Our Services</button>
+</div>
+</div>
+</section>
+
+<section class="section section-white">
+<div class="container">
+<div class="section-heading">
+<div class="eyebrow">Our Cake Studio</div>
+<h2>Choose Your Favourite Flavour</h2>
+<p>A delicious selection of flavours for every kind of celebration.</p>
+</div>
+<div class="flavour-grid" id="flavourGrid"></div>
+</div>
+</section>
+
+<section class="section" id="custom">
+<div class="container">
+<div class="section-heading">
+<div class="eyebrow">Made Especially For You</div>
+<h2>Create Your Dream Cake</h2>
+<p>Choose your preferred cake details and send us your custom request.</p>
+</div>
+
+<div class="custom-layout">
+<div class="custom-preview">
+<div class="eyebrow">Your Creation</div>
+<div class="cake">🎂</div>
+<h3 id="previewTitle">Your Dream Cake</h3>
+<p id="previewDescription">Select your cake preferences.</p>
+<br>
+<strong id="previewPrice">Estimated price: Rs. 1,200</strong>
+</div>
+
+<form class="custom-form" id="customForm">
+<div class="form-group">
+<label>Your Name</label>
+<input type="text" id="customName" required placeholder="Enter your name">
+</div>
+
+<div class="form-group">
+<label>Cake Flavour</label>
+<select id="customFlavour">
+<option>Chocolate</option>
+<option>Vanilla</option>
+<option>Red Velvet</option>
+<option>Strawberry</option>
+<option>Black Forest</option>
+<option>White Forest</option>
+<option>Blueberry</option>
+<option>Butterscotch</option>
+<option>Oreo</option>
+<option>Mango</option>
+<option>Pineapple</option>
+<option>Coffee</option>
+<option>Caramel</option>
+<option>Belgian Chocolate</option>
+</select>
+</div>
+
+<div class="form-group">
+<label>Cake Size</label>
+<select id="customSize">
+<option value="1200">0.5 kg - Rs. 1,200</option>
+<option value="2000">1 kg - Rs. 2,000</option>
+<option value="3800">2 kg - Rs. 3,800</option>
+<option value="5500">3 kg - Rs. 5,500</option>
+<option value="7500">5 kg - Rs. 7,500</option>
+</select>
+</div>
+
+<div class="form-group">
+<label>Cake Occasion</label>
+<select id="customOccasion">
+<option>Birthday</option>
+<option>Wedding</option>
+<option>Anniversary</option>
+<option>Graduation</option>
+<option>Baby Shower</option>
+<option>Engagement</option>
+<option>Corporate Event</option>
+<option>Other</option>
+</select>
+</div>
+
+<div class="form-group">
+<label>Decoration Style</label>
+<select id="customDecoration">
+<option>Minimalist</option>
+<option>Floral</option>
+<option>Elegant Luxury</option>
+<option>Cartoon Theme</option>
+<option>Photo Cake</option>
+<option>Heart Shape</option>
+<option>Designer Theme</option>
+</select>
+</div>
+
+<div class="form-group">
+<label>Special Message</label>
+<textarea id="customMessage" placeholder="Describe your dream cake..."></textarea>
+</div>
+
+<button class="primary-btn" type="submit">Send Custom Cake Request</button>
+</form>
+</div>
+</div>
+</section>
+
+<section class="section section-pink" id="services">
+<div class="container">
+<div class="section-heading">
+<div class="eyebrow">More Than Products</div>
+<h2>Our Professional Services</h2>
+<p>Complete bakery solutions for individuals, families and businesses.</p>
+</div>
+
+<div class="service-grid" id="serviceGrid"></div>
+</div>
+</section>
+
+<section class="section" id="academy">
+<div class="container">
+<div class="section-heading">
+<div class="eyebrow">Sweet Crumbs Baking Academy</div>
+<h2>Learn The Art Of Baking</h2>
+<p>Learn practical baking skills from basic recipes to professional cake decoration.</p>
+</div>
+<div class="course-grid" id="courseGrid"></div>
+</div>
+</section>
+
+<section class="section section-white" id="gallery">
+<div class="container">
+<div class="section-heading">
+<div class="eyebrow">Our Creations</div>
+<h2>A Little Gallery Of Happiness</h2>
+<p>Beautiful creations, delicious treats and unforgettable celebrations.</p>
+</div>
+<div class="gallery-grid">
+<img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=500" alt="Chocolate cake">
+<img src="https://images.unsplash.com/photo-1488477181946-6428a0291777?w=500" alt="Dessert">
+<img src="https://images.unsplash.com/photo-1551024506-0bccd828d307?w=500" alt="Donuts">
+<img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?w=500" alt="Fresh bread">
+<img src="https://images.unsplash.com/photo-1499636136210-6f4ee915583e?w=500" alt="Cookies">
+<img src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?w=500" alt="Pastries">
+<img src="https://images.unsplash.com/photo-1535254973040-607b474cb50d?w=500" alt="Celebration cake">
+<img src="https://images.unsplash.com/photo-1607958996333-41aef7caefaa?w=500" alt="Muffins">
+</div>
+</div>
+</section>
+
+<section class="section" id="delivery">
+<div class="container delivery-layout">
+<img src="https://images.unsplash.com/photo-1608198093002-ad4e0054846d?w=900" alt="Fresh bakery delivery">
+<div>
+<div class="eyebrow">Sweetness At Your Doorstep</div>
+<h2>Freshness Delivered To You</h2>
+<p>
+Enjoy your favourite treats without leaving your home.
+We offer convenient delivery for cakes, pastries,
+bread, cookies and customized celebration orders.
+</p>
+<ul class="check-list">
+<li>Home delivery</li>
+<li>Scheduled birthday cake delivery</li>
+<li>Wedding and event deliveries</li>
+<li>Bulk corporate orders</li>
+<li>Secure product packaging</li>
+</ul>
+<p><strong>Delivery charges start from Rs. 100.</strong></p>
+<br>
+<button class="primary-btn" onclick="scrollToSection('booking')">Request Delivery</button>
+</div>
+</div>
+</section>
+
+<section class="section section-white">
+<div class="container">
+<div class="section-heading">
+<div class="eyebrow">Happy Customers</div>
+<h2>Sweet Words From Our Customers</h2>
+<p>We value every experience and every kind word.</p>
+</div>
+<div class="testimonial-grid" id="testimonialGrid"></div>
+</div>
+</section>
+
+<section class="section" id="faq">
+<div class="container">
+<div class="section-heading">
+<div class="eyebrow">Need Help?</div>
+<h2>Frequently Asked Questions</h2>
+</div>
+<div class="faq-list" id="faqList"></div>
+</div>
+</section>
+
+<section class="section section-pink" id="booking">
+<div class="container">
+<div class="section-heading">
+<div class="eyebrow">Let's Plan Something Sweet</div>
+<h2>Book A Service</h2>
+<p>Send us your requirements for baking classes, catering or special orders.</p>
+</div>
+<div class="booking-wrap">
+<form id="bookingForm">
+<input type="text" id="bookingName" placeholder="Full Name" required>
+<input type="tel" id="bookingPhone" placeholder="Phone Number" required>
+<input type="email" id="bookingEmail" placeholder="Email Address">
+<select id="bookingService" required>
+<option value="">Choose A Service</option>
+<option>Customized Cake</option>
+<option>Birthday Catering</option>
+<option>Wedding Catering</option>
+<option>Corporate Catering</option>
+<option>Home Delivery</option>
+<option>Baking Academy</option>
+<option>Private Workshop</option>
+</select>
+<input type="date" id="bookingDate" required>
+<textarea id="bookingDetails" placeholder="Tell us more about your requirements..."></textarea>
+<button type="submit" class="primary-btn">Send Booking Request</button>
+</form>
+</div>
+</div>
+</section>
+
+<section class="newsletter">
+<h2>Join Our Sweet Community</h2>
+<p>Get updates about new products, baking classes and special offers.</p>
+<form class="newsletter-form" id="newsletterForm">
+<input type="email" id="newsletterEmail" placeholder="Your email address" required>
+<button type="submit" class="primary-btn">Subscribe</button>
+</form>
+</section>
+
+<section class="section section-white" id="contact">
+<div class="container">
+<div class="section-heading">
+<div class="eyebrow">We Are Here For You</div>
+<h2>Let's Talk About Something Sweet</h2>
+</div>
+
+<div class="contact-grid">
+<div class="contact-info">
+<h3>Sweet Crumbs Bakery</h3>
+<p>📍 Address: Add your bakery location</p>
+<p>📞 Phone: Add your business number</p>
+<p>✉ Email: hello@sweetcrumbs.com</p>
+<p>🕒 Monday - Sunday: 8 AM - 8 PM</p>
+<p>🚚 Home delivery available</p>
+<p>🎂 Customized orders welcome</p>
+</div>
+<div class="contact-form">
+<form id="contactForm">
+<input type="text" id="contactName" placeholder="Your Name" required>
+<input type="email" id="contactEmail" placeholder="Your Email" required>
+<input type="tel" id="contactPhone" placeholder="Phone Number">
+<textarea id="contactMessage" placeholder="Write your message..." required></textarea>
+<button type="submit" class="primary-btn">Send Message</button>
+</form>
+</div>
+</div>
+</div>
+</section>
+
+</main>
+
+<footer class="footer">
+<div class="container">
+<div class="footer-grid">
+<div>
+<h3>Sweet Crumbs.</h3>
+<p>A complete bakery destination for fresh products,
+customized cakes, professional services and practical baking education.</p>
+</div>
+<div>
+<h3>Explore</h3>
+<a href="#home">Home</a>
+<a href="#about">Our Story</a>
+<a href="#products">Products</a>
+<a href="#gallery">Gallery</a>
+</div>
+<div>
+<h3>Our Services</h3>
+<a href="#services">Cake Studio</a>
+<a href="#services">Event Catering</a>
+<a href="#academy">Baking Academy</a>
+<a href="#delivery">Home Delivery</a>
+</div>
+<div>
+<h3>Information</h3>
+<a href="#contact">Contact Us</a>
+<a href="#faq">FAQs</a>
+<a href="#booking">Book A Service</a>
+<a href="#products">Shop Online</a>
+</div>
+</div>
+<div class="footer-bottom">
+© 2026 Sweet Crumbs Bakery & Academy. All Rights Reserved.
+</div>
+</div>
+</footer>
+
+<div class="cart-overlay" id="cartOverlay" onclick="closeCart()"></div>
+
+<aside class="cart-drawer" id="cartDrawer">
+<div class="cart-head">
+<h2>Your Shopping Bag</h2>
+<button class="cart-close" onclick="closeCart()">×</button>
+</div>
+<div id="cartItems"></div>
+<div class="cart-total">
+<span>Total</span>
+<span id="cartTotal">Rs. 0</span>
+</div>
+<button class="primary-btn checkout-btn" onclick="checkout()">Checkout Through WhatsApp</button>
+<p style="font-size:10px;color:#888;margin-top:15px">
+Orders are subject to availability and confirmation.
+</p>
+</aside>
+
+<div class="toast" id="toast">Added to your cart!</div>
+
+<script>
+// =============================================
+// SWEET CRUMBS - WEBSITE CONFIGURATION
+// =============================================
+
+// IMPORTANT: Replace this number with your own
+// WhatsApp number including Nepal's country code.
+const WHATSAPP_NUMBER = "9779800000000";
+
+const CURRENCY = "Rs.";
+
+function money(value) {
+return CURRENCY + " " + Number(value).toLocaleString("en-IN");
+}
+
+// =============================================
+// PRODUCT DATABASE
+// =============================================
+
+const products = [
+
+{
+id:1,
+name:"Belgian Chocolate Cake",
+category:"cakes",
+price:1800,
+image:"https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=600",
+description:"Rich Belgian chocolate with smooth cream.",
+label:"Bestseller",
+rating:5
+},
+
+{
+id:2,
+name:"Classic Vanilla Cake",
+category:"cakes",
+price:1400,
+image:"https://images.unsplash.com/photo-1464349095431-e9a21285b5f3?w=600",
+description:"Soft vanilla sponge with delicate frosting.",
+label:"Classic",
+rating:5
+},
+
+{
+id:3,
+name:"Red Velvet Cake",
+category:"cakes",
+price:2200,
+image:"https://images.unsplash.com/photo-1586788680434-30d324b2d46f?w=600",
+description:"Velvety cake with rich cream cheese frosting.",
+label:"Popular",
+rating:5
+},
+
+{
+id:4,
+name:"Strawberry Fresh Cream Cake",
+category:"cakes",
+price:1900,
+image:"https://images.unsplash.com/photo-1488477181946-6428a0291777?w=600",
+description:"Fresh strawberry-inspired creamy delight.",
+label:"Fresh",
+rating:5
+},
+
+{
+id:5,
+name:"Black Forest Cake",
+category:"cakes",
+price:1800,
+image:"https://images.unsplash.com/photo-1571115177098-24ec42ed204d?w=600",
+description:"Chocolate sponge, cream and cherry.",
+label:"Classic",
+rating:5
+},
+
+{
+id:6,
+name:"White Forest Cake",
+category:"cakes",
+price:1900,
+image:"https://images.unsplash.com/photo-1565958011703-44f9829ba187?w=600",
+description:"Delicate white chocolate and cream layers.",
+label:"Premium",
+rating:5
+},
+
+{
+id:7,
+name:"Oreo Crunch Cake",
+category:"cakes",
+price:2200,
+image:"https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=600",
+description:"Chocolate sponge with Oreo cream.",
+label:"Favourite",
+rating:5
+},
+
+{
+id:8,
+name:"Blueberry Cheesecake",
+category:"desserts",
+price:450,
+image:"https://images.unsplash.com/photo-1533134242443-d4fd215305ad?w=600",
+description:"Creamy cheesecake with blueberry topping.",
+label:"Premium",
+rating:5
+},
+
+{
+id:9,
+name:"Chocolate Brownie",
+category:"desserts",
+price:180,
+image:"https://images.unsplash.com/photo-1606313564200-e75d5e30476c?w=600",
+description:"Rich chocolate brownie with a soft centre.",
+label:"Fresh",
+rating:5
+},
+
+{
+id:10,
+name:"Chocolate Cupcake",
+category:"desserts",
+price:130,
+image:"https://images.unsplash.com/photo-1486427944299-d1955d23e34d?w=600",
+description:"Moist chocolate cupcake with frosting.",
+label:"Popular",
+rating:5
+},
+
+{
+id:11,
+name:"Vanilla Cupcake",
+category:"desserts",
+price:110,
+image:"https://images.unsplash.com/photo-1519869325930-281384150729?w=600",
+description:"Light vanilla sponge with creamy topping.",
+label:"Classic",
+rating:5
+},
+
+{
+id:12,
+name:"Chocolate Donut",
+category:"pastries",
+price:120,
+image:"https://images.unsplash.com/photo-1551024506-0bccd828d307?w=600",
+description:"Soft donut covered in chocolate glaze.",
+label:"Bestseller",
+rating:5
+},
+
+{
+id:13,
+name:"Strawberry Donut",
+category:"pastries",
+price:130,
+image:"https://images.unsplash.com/photo-1533910534207-90f31029a78e?w=600",
+description:"Sweet strawberry glazed donut.",
+label:"New",
+rating:5
+},
+
+{
+id:14,
+name:"Cinnamon Roll",
+category:"pastries",
+price:180,
+image:"https://images.unsplash.com/photo-1509365465985-25d11c17e812?w=600",
+description:"Soft cinnamon roll with sweet icing.",
+label:"Favourite",
+rating:5
+},
+
+{
+id:15,
+name:"Butter Croissant",
+category:"pastries",
+price:160,
+image:"https://images.unsplash.com/photo-1555507036-ab1f4038808a?w=600",
+description:"Flaky golden buttery croissant.",
+label:"Fresh",
+rating:5
+},
+
+{
+id:16,
+name:"Chocolate Croissant",
+category:"pastries",
+price:190,
+image:"https://images.unsplash.com/photo-1530610476181-d83430b64dcd?w=600",
+description:"Flaky pastry with chocolate filling.",
+label:"Popular",
+rating:5
+},
+
+{
+id:17,
+name:"Blueberry Muffin",
+category:"desserts",
+price:150,
+image:"https://images.unsplash.com/photo-1607958996333-41aef7caefaa?w=600",
+description:"Soft muffin with blueberry flavour.",
+label:"Fresh",
+rating:5
+},
+
+{
+id:18,
+name:"Chocolate Muffin",
+category:"desserts",
+price:140,
+image:"https://images.unsplash.com/photo-1604882406195-d94e09e8d9e1?w=600",
+description:"Delicious chocolate-filled muffin.",
+label:"Favourite",
+rating:5
+},
+
+{
+id:19,
+name:"Chocolate Chip Cookies",
+category:"cookies",
+price:250,
+image:"https://images.unsplash.com/photo-1499636136210-6f4ee915583e?w=600",
+description:"Crunchy cookies with chocolate chips.",
+label:"Bestseller",
+rating:5
+},
+
+{
+id:20,
+name:"Butter Cookies",
+category:"cookies",
+price:220,
+image:"https://images.unsplash.com/photo-1558961363-fa8fdf82db35?w=600",
+description:"Traditional buttery crunchy cookies.",
+label:"Classic",
+rating:5
+},
+
+{
+id:21,
+name:"Oatmeal Cookies",
+category:"cookies",
+price:280,
+image:"https://images.unsplash.com/photo-1499636136210-6f4ee915583e?w=600",
+description:"Delicious oatmeal cookies.",
+label:"Special",
+rating:5
+},
+
+{
+id:22,
+name:"Almond Cookies",
+category:"cookies",
+price:320,
+image:"https://images.unsplash.com/photo-1558961363-fa8fdf82db35?w=600",
+description:"Crunchy cookies with almond flavour.",
+label:"Premium",
+rating:5
+},
+
+{
+id:23,
+name:"Fresh Milk Bread",
+category:"bread",
+price:120,
+image:"https://images.unsplash.com/photo-1589367920969-ab8e050bbb04?w=600",
+description:"Soft fresh daily milk bread.",
+label:"Daily Fresh",
+rating:5
+},
+
+{
+id:24,
+name:"Garlic Bread",
+category:"bread",
+price:220,
+image:"https://images.unsplash.com/photo-1619531040576-f9416740661f?w=600",
+description:"Fresh bread with garlic and herbs.",
+label:"Popular",
+rating:5
+},
+
+{
+id:25,
+name:"Whole Wheat Bread",
+category:"bread",
+price:180,
+image:"https://images.unsplash.com/photo-1509440159596-0249088772ff?w=600",
+description:"Wholesome whole wheat loaf.",
+label:"Daily Fresh",
+rating:5
+},
+
+{
+id:26,
+name:"Pineapple Pastry",
+category:"pastries",
+price:140,
+image:"https://images.unsplash.com/photo-1555507036-ab1f4038808a?w=600",
+description:"Light pastry with pineapple cream.",
+label:"Fresh",
+rating:5
+},
+
+{
+id:27,
+name:"Chocolate Eclair",
+category:"pastries",
+price:180,
+image:"https://images.unsplash.com/photo-1488477181946-6428a0291777?w=600",
+description:"Cream-filled pastry with chocolate topping.",
+label:"Premium",
+rating:5
+},
+
+{
+id:28,
+name:"Lemon Tart",
+category:"desserts",
+price:220,
+image:"https://images.unsplash.com/photo-1519915028121-7d3463d20b13?w=600",
+description:"Sweet and tangy lemon dessert.",
+label:"Special",
+rating:5
+},
+
+{
+id:29,
+name:"Caramel Pudding",
+category:"desserts",
+price:160,
+image:"https://images.unsplash.com/photo-1488477181946-6428a0291777?w=600",
+description:"Smooth pudding with caramel topping.",
+label:"Classic",
+rating:5
+},
+
+{
+id:30,
+name:"Chocolate Fudge Cake",
+category:"cakes",
+price:2400,
+image:"https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=600",
+description:"Deep chocolate flavour and fudge layers.",
+label:"Premium",
+rating:5
+},
+
+{
+id:31,
+name:"Mango Cake",
+category:"cakes",
+price:2000,
+image:"https://images.unsplash.com/photo-1488477181946-6428a0291777?w=600",
+description:"Tropical mango cream cake.",
+label:"Seasonal",
+rating:5
+},
+
+{
+id:32,
+name:"Coffee Walnut Cake",
+category:"cakes",
+price:2200,
+image:"https://images.unsplash.com/photo-1571115177098-24ec42ed204d?w=600",
+description:"Coffee cream with crunchy walnuts.",
+label:"Premium",
+rating:5
+},
+
+{
+id:33,
+name:"Pineapple Cake",
+category:"cakes",
+price:1700,
+image:"https://images.unsplash.com/photo-1464349095431-e9a21285b5f3?w=600",
+description:"Fresh pineapple and vanilla cream.",
+label:"Classic",
+rating:5
+},
+
+{
+id:34,
+name:"Caramel Cheesecake",
+category:"desserts",
+price:480,
+image:"https://images.unsplash.com/photo-1533134242443-d4fd215305ad?w=600",
+description:"Creamy cheesecake with caramel.",
+label:"Premium",
+rating:5
+},
+
+{
+id:35,
+name:"Mini Pizza",
+category:"bread",
+price:150,
+image:"https://images.unsplash.com/photo-1513104890138-7c749659a591?w=600",
+description:"Fresh bakery-style mini pizza.",
+label:"Savory",
+rating:5
+},
+
+{
+id:36,
+name:"Veg Puff",
+category:"pastries",
+price:60,
+image:"https://images.unsplash.com/photo-1608198093002-ad4e0054846d?w=600",
+description:"Crispy pastry with vegetable filling.",
+label:"Savory",
+rating:5
+},
+
+{
+id:37,
+name:"Chicken Puff",
+category:"pastries",
+price:100,
+image:"https://images.unsplash.com/photo-1555507036-ab1f4038808a?w=600",
+description:"Flaky pastry with savoury filling.",
+label:"Savory",
+rating:5
+},
+
+{
+id:38,
+name:"Macarons",
+category:"desserts",
+price:350,
+image:"https://images.unsplash.com/photo-1569864358642-9d1684040f43?w=600",
+description:"Colourful delicate French macarons.",
+label:"Luxury",
+rating:5
+},
+
+{
+id:39,
+name:"Banana Bread",
+category:"bread",
+price:220,
+image:"https://images.unsplash.com/photo-1606101273945-e9eba91c0c8a?w=600",
+description:"Soft banana-flavoured bakery loaf.",
+label:"Special",
+rating:5
+},
+
+{
+id:40,
+name:"Chocolate Swiss Roll",
+category:"cakes",
+price:450,
+image:"https://images.unsplash.com/photo-1571115177098-24ec42ed204d?w=600",
+description:"Chocolate sponge with creamy filling.",
+label:"Favourite",
+rating:5
+}
+
+];
+
+// =============================================
+// PRODUCT RENDERING
+// =============================================
+
+let currentCategory = "all";
+let cart = [];
+
+function renderProducts() {
+
+let search = $("#productSearch").val().toLowerCase();
+
+let filtered = products.filter(product => {
+
+let categoryMatch =
+currentCategory === "all" ||
+product.category === currentCategory;
+
+let searchMatch =
+product.name.toLowerCase().includes(search) ||
+product.description.toLowerCase().includes(search);
+
+return categoryMatch && searchMatch;
+
+});
+
+let html = "";
+
+filtered.forEach(product => {
+
+html += `
+<article class="product-card">
+<div class="product-image">
+<img src="${product.image}" alt="${product.name}" loading="lazy">
+<span class="product-label">${product.label}</span>
+</div>
+<div class="product-content">
+<h3>${product.name}</h3>
+<p class="product-description">${product.description}</p>
+<div class="rating">★★★★★ (${product.rating}.0)</div>
+<div class="product-bottom">
+<span class="product-price">${money(product.price)}</span>
+<button class="add-cart" onclick="addToCart(${product.id})">+</button>
+</div>
+</div>
+</article>
+`;
+
+});
+
+$("#productGrid").html(html);
+
+$("#emptyProducts").toggle(filtered.length === 0);
+
+}
+
+$(".filter-btn").on("click",function(){
+
+$(".filter-btn").removeClass("active");
+
+$(this).addClass("active");
+
+currentCategory = $(this).data("filter");
+
+renderProducts();
+
+});
+
+$("#productSearch").on("input",renderProducts);
+
+function filterProducts(category) {
+
+currentCategory = category;
+
+$(".filter-btn").removeClass("active");
+
+$('.filter-btn[data-filter="' + category + '"]').addClass("active");
+
+renderProducts();
+
+scrollToSection("products");
+
+}
+
+// =============================================
+// CAKE FLAVOURS
+// =============================================
+
+const flavours = [
+["🍫","Belgian Chocolate"],
+["🍓","Strawberry"],
+["🍦","Classic Vanilla"],
+["❤️","Red Velvet"],
+["🫐","Blueberry"],
+["🥭","Mango"],
+["🍍","Pineapple"],
+["☕","Coffee"],
+["🍪","Oreo"],
+["🍮","Butterscotch"],
+["🥥","Coconut"],
+["🍋","Lemon"],
+["🍒","Black Forest"],
+["🤍","White Forest"],
+["🍯","Honey Almond"],
+["🍬","Caramel"],
+["🍰","Cheesecake"],
+["🍌","Banana"],
+["🌰","Hazelnut"],
+["🍊","Orange"],
+["🍵","Matcha"],
+["🍇","Mixed Berry"]
+];
+
+function renderFlavours() {
+
+let html = "";
+
+flavours.forEach(item => {
+
+html += `
+<div class="flavour-card">
+<span>${item[0]}</span>
+${item[1]}
+</div>
+`;
+
+});
+
+$("#flavourGrid").html(html);
+
+}
+
+// =============================================
+// SERVICES DATABASE
+// =============================================
+
+const services = [
+
+{
+icon:"🎂",
+name:"Customized Cake Studio",
+description:"Personalized birthday, anniversary, wedding and theme cakes designed according to your ideas.",
+price:"From Rs. 1,500"
+},
+
+{
+icon:"💍",
+name:"Wedding Cake Services",
+description:"Multi-tier wedding cakes, elegant decorations and personalized dessert arrangements.",
+price:"From Rs. 5,000"
+},
+
+{
+icon:"🎉",
+name:"Birthday Catering",
+description:"Complete birthday dessert packages including cakes, cupcakes, pastries and snacks.",
+price:"From Rs. 3,000"
+},
+
+{
+icon:"🏢",
+name:"Corporate Catering",
+description:"Bakery packages for office meetings, seminars, conferences and corporate events.",
+price:"Custom quotation"
+},
+
+{
+icon:"🍰",
+name:"Dessert Table Setup",
+description:"Beautiful dessert arrangements with cupcakes, brownies, cookies, pastries and decorations.",
+price:"From Rs. 4,000"
+},
+
+{
+icon:"🚚",
+name:"Home Delivery",
+description:"Convenient delivery of fresh bakery products and customized cakes.",
+price:"From Rs. 100"
+},
+
+{
+icon:"🎁",
+name:"Gift Hampers",
+description:"Beautiful bakery gift boxes for birthdays, celebrations and special occasions.",
+price:"From Rs. 800"
+},
+
+{
+icon:"🍪",
+name:"Bulk Bakery Orders",
+description:"Bulk production of biscuits, cookies, breads, muffins and snacks for businesses.",
+price:"Custom quotation"
+},
+
+{
+icon:"👩‍🍳",
+name:"Private Baking Workshops",
+description:"Hands-on learning experiences for individuals, families and small groups.",
+price:"From Rs. 1,500"
+},
+
+{
+icon:"📸",
+name:"Photo Cake Printing",
+description:"Customized cakes with personalized edible photo designs.",
+price:"From Rs. 2,000"
+},
+
+{
+icon:"🎓",
+name:"Baking Consultation",
+description:"Guidance for beginners interested in starting their own bakery business.",
+price:"From Rs. 1,000"
+},
+
+{
+icon:"🥐",
+name:"Special Event Bakery Counter",
+description:"On-site bakery arrangements for selected events and celebrations.",
+price:"Custom quotation"
+}
+
+];
+
+function renderServices() {
+
+let html = "";
+
+services.forEach(service => {
+
+html += `
+<div class="service-card">
+<div class="emoji">${service.icon}</div>
+<h3>${service.name}</h3>
+<p>${service.description}</p>
+<div class="price">${service.price}</div>
+</div>
+`;
+
+});
+
+$("#serviceGrid").html(html);
+
+}
+
+// =============================================
+// BAKING ACADEMY
+// =============================================
+
+const courses = [
+
+{
+name:"Beginner Baking Course",
+image:"https://images.unsplash.com/photo-1555507036-ab1f4038808a?w=600",
+description:"Learn ingredients, measurements, basic oven techniques, simple cakes, cookies and cupcakes.",
+price:2500,
+duration:"5 Days"
+},
+
+{
+name:"Professional Cake Making",
+image:"https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=600",
+description:"Learn cake preparation, fillings, frosting, layering and professional decoration.",
+price:4500,
+duration:"10 Days"
+},
+
+{
+name:"Advanced Pastry Course",
+image:"https://images.unsplash.com/photo-1488477181946-6428a0291777?w=600",
+description:"Explore croissants, donuts, pastries, cinnamon rolls and professional pastry techniques.",
+price:5500,
+duration:"12 Days"
+},
+
+{
+name:"Cake Decoration Workshop",
+image:"https://images.unsplash.com/photo-1535254973040-607b474cb50d?w=600",
+description:"Learn piping, buttercream flowers, smooth finishing and modern cake decoration.",
+price:3000,
+duration:"4 Days"
+},
+
+{
+name:"Bread Making Course",
+image:"https://images.unsplash.com/photo-1509440159596-0249088772ff?w=600",
+description:"Learn bread dough preparation, proofing, shaping and baking techniques.",
+price:3500,
+duration:"6 Days"
+},
+
+{
+name:"Complete Bakery Masterclass",
+image:"https://images.unsplash.com/photo-1555507036-ab1f4038808a?w=600",
+description:"A broader practical programme covering cakes, breads, desserts and bakery products.",
+price:10000,
+duration:"20 Days"
+}
+
+];
+
+function renderCourses() {
+
+let html = "";
+
+courses.forEach((course,index) => {
+
+html += `
+<div class="course-card">
+<img src="${course.image}" alt="${course.name}" loading="lazy">
+<div class="course-info">
+<h3>${course.name}</h3>
+<p>${course.description}</p>
+<p style="margin-top:10px">Duration: ${course.duration}</p>
+<div class="course-price">${money(course.price)}</div>
+<button class="primary-btn" onclick="bookCourse(${index})">
+Enquire Now
+</button>
+</div>
+</div>
+`;
+
+});
+
+$("#courseGrid").html(html);
+
+}
+
+function bookCourse(index) {
+
+let course = courses[index];
+
+sendWhatsApp(
+"Hello! I am interested in the " +
+course.name +
+". Course fee: " + money(course.price)
+);
+
+}
+
+// =============================================
+// TESTIMONIALS
+// =============================================
+
+const testimonials = [
+
+{
+name:"Customer One",
+text:"The cake was beautifully decorated and tasted amazing. The service was very helpful.",
+stars:"★★★★★"
+},
+
+{
+name:"Customer Two",
+text:"I enjoyed the baking workshop. The practical lessons made learning enjoyable.",
+stars:"★★★★★"
+},
+
+{
+name:"Customer Three",
+text:"The pastries and cinnamon rolls were fresh and delicious. Highly recommended.",
+stars:"★★★★★"
+}
+
+];
+
+function renderTestimonials() {
+
+let html = "";
+
+testimonials.forEach(item => {
+
+html += `
+<div class="testimonial">
+<div class="stars">${item.stars}</div>
+<p>"${item.text}"</p>
+<h4>${item.name}</h4>
+</div>
+`;
+
+});
+
+$("#testimonialGrid").html(html);
+
+}
+
+// =============================================
+// FAQ DATABASE
+// =============================================
+
+const faqs = [
+
+{
+q:"Do you provide customized birthday cakes?",
+a:"Yes. We accept customized cake requests with different flavours, sizes, designs and themes."
+},
+
+{
+q:"Can I order wedding cakes?",
+a:"Yes. We offer customized wedding cakes and special dessert arrangements."
+},
+
+{
+q:"Do you provide home delivery?",
+a:"Yes. Home delivery is available in our service area. Charges depend on location."
+},
+
+{
+q:"Do you teach baking?",
+a:"Yes. We offer beginner, intermediate and advanced practical baking courses."
+},
+
+{
+q:"Can I place bulk orders?",
+a:"Yes. We accept bulk bakery orders for events, offices and selected business requirements."
+},
+
+{
+q:"How early should I order a customized cake?",
+a:"We recommend ordering in advance. Large and detailed cakes may require additional preparation time."
+},
+
+{
+q:"Can I request a special cake flavour?",
+a:"Yes. Customers can enquire about available flavours and special combinations."
+},
+
+{
+q:"Are the listed prices final?",
+a:"The prices are illustrative. Final quotations may depend on cake size, design, ingredients and delivery."
+}
+
+];
+
+function renderFAQs() {
+
+let html = "";
+
+faqs.forEach((item,index) => {
+
+html += `
+<div class="faq-item">
+<div class="faq-question" onclick="toggleFAQ(${index})">
+<span>${item.q}</span>
+<span id="faqIcon${index}">+</span>
+</div>
+<div class="faq-answer" id="faqAnswer${index}">
+${item.a}
+</div>
+</div>
+`;
+
+});
+
+$("#faqList").html(html);
+
+}
+
+function toggleFAQ(index) {
+
+$("#faqAnswer"+index).slideToggle(250);
+
+let icon = $("#faqIcon"+index);
+
+icon.text(icon.text() === "+" ? "−" : "+");
+
+}
+
+// =============================================
+// SHOPPING CART
+// =============================================
+
+function addToCart(id) {
+
+let product = products.find(p => p.id === id);
+
+let existing = cart.find(item => item.id === id);
+
+if(existing) {
+existing.quantity++;
+} else {
+cart.push({
+...product,
+quantity:1
+});
+}
+
+renderCart();
+
+showToast(product.name + " added to cart!");
+
+}
+
+function renderCart() {
+
+let html = "";
+let total = 0;
+let count = 0;
+
+cart.forEach(item => {
+
+let subtotal = item.price * item.quantity;
+
+total += subtotal;
+count += item.quantity;
+
+html += `
+<div class="cart-line">
+<div>
+<strong>${item.name}</strong>
+${money(item.price)}
+<div class="quantity-control">
+<button onclick="changeQuantity(${item.id},-1)">−</button>
+<span>${item.quantity}</span>
+<button onclick="changeQuantity(${item.id},1)">+</button>
+</div>
+</div>
+<div>
+<strong>${money(subtotal)}</strong>
+<button class="remove-item" onclick="removeFromCart(${item.id})">
+Remove
+</button>
+</div>
+</div>
+`;
+
+});
+
+$("#cartItems").html(
+html || "<p style='padding:25px 0;color:#888'>Your cart is empty.</p>"
+);
+
+$("#cartTotal").text(money(total));
+
+$("#cartCount").text(count);
+
+}
+
+function changeQuantity(id,change) {
+
+let item = cart.find(p => p.id === id);
+
+if(!item) return;
+
+item.quantity += change;
+
+if(item.quantity <= 0) {
+cart = cart.filter(p => p.id !== id);
+}
+
+renderCart();
+
+}
+
+function removeFromCart(id) {
+
+cart = cart.filter(p => p.id !== id);
+
+renderCart();
+
+}
+
+function openCart() {
+
+$("#cartDrawer").addClass("open");
+
+$("#cartOverlay").addClass("show");
+
+}
+
+function closeCart() {
+
+$("#cartDrawer").removeClass("open");
+
+$("#cartOverlay").removeClass("show");
+
+}
+
+// =============================================
+// WHATSAPP INTEGRATION
+// =============================================
+
+function sendWhatsApp(message) {
+
+let url =
+"https://wa.me/" +
+WHATSAPP_NUMBER +
+"?text=" +
+encodeURIComponent(message);
+
+window.open(url,"_blank");
+
+}
+
+function checkout() {
+
+if(cart.length === 0) {
+
+showToast("Your cart is empty!");
+
+return;
+
+}
+
+let message = "Hello Sweet Crumbs Bakery!\n\nMy Order:\n";
+
+let total = 0;
+
+cart.forEach(item => {
+
+let subtotal = item.price * item.quantity;
+
+total += subtotal;
+
+message +=
+"\n" +
+item.name +
+" x " +
+item.quantity +
+" = " +
+money(subtotal);
+
+});
+
+message += "\n\nTotal: " + money(total);
+
+message += "\n\nPlease confirm availability and delivery.";
+
+sendWhatsApp(message);
+
+}
+
+// =============================================
+// CUSTOM CAKE DESIGNER
+// =============================================
+
+function updateCustomPreview() {
+
+let flavour = $("#customFlavour").val();
+
+let size = Number($("#customSize").val());
+
+let occasion = $("#customOccasion").val();
+
+let decoration = $("#customDecoration").val();
+
+$("#previewTitle").text(flavour + " Cake");
+
+$("#previewDescription").text(
+occasion + " | " + decoration
+);
+
+$("#previewPrice").text(
+"Estimated price: " + money(size)
+);
+
+}
+
+$("#customForm select").on("change",updateCustomPreview);
+
+$("#customForm").on("submit",function(e) {
+
+e.preventDefault();
+
+let message =
+"Custom Cake Request\n\n" +
+"Customer: " + $("#customName").val() +
+"\nFlavour: " + $("#customFlavour").val() +
+"\nSize: " + $("#customSize option:selected").text() +
+"\nOccasion: " + $("#customOccasion").val() +
+"\nDecoration: " + $("#customDecoration").val() +
+"\nMessage: " + $("#customMessage").val();
+
+sendWhatsApp(message);
+
+});
+
+// =============================================
+// BOOKING FORM
+// =============================================
+
+$("#bookingForm").on("submit",function(e) {
+
+e.preventDefault();
+
+let message =
+"NEW SERVICE BOOKING\n\n" +
+"Name: " + $("#bookingName").val() +
+"\nPhone: " + $("#bookingPhone").val() +
+"\nEmail: " + $("#bookingEmail").val() +
+"\nService: " + $("#bookingService").val() +
+"\nDate: " + $("#bookingDate").val() +
+"\nDetails: " + $("#bookingDetails").val();
+
+sendWhatsApp(message);
+
+});
+
+// =============================================
+// CONTACT FORM
+// =============================================
+
+$("#contactForm").on("submit",function(e) {
+
+e.preventDefault();
+
+let message =
+"NEW CUSTOMER ENQUIRY\n\n" +
+"Name: " + $("#contactName").val() +
+"\nEmail: " + $("#contactEmail").val() +
+"\nPhone: " + $("#contactPhone").val() +
+"\nMessage: " + $("#contactMessage").val();
+
+sendWhatsApp(message);
+
+});
+
+// =============================================
+// NEWSLETTER DEMO
+// =============================================
+
+$("#newsletterForm").on("submit",function(e) {
+
+e.preventDefault();
+
+showToast("Thank you for subscribing!");
+
+$("#newsletterForm")[0].reset();
+
+});
+
+// =============================================
+// MOBILE MENU
+// =============================================
+
+$("#menuToggle").on("click",function() {
+
+$("#navLinks").toggleClass("open");
+
+});
+
+$("#navLinks a").on("click",function() {
+
+$("#navLinks").removeClass("open");
+
+});
+
+// =============================================
+// TOAST NOTIFICATIONS
+// =============================================
+
+function showToast(message) {
+
+$("#toast").text(message).addClass("show");
+
+setTimeout(function() {
+
+$("#toast").removeClass("show");
+
+},2500);
+
+}
+
+// =============================================
+// NAVIGATION
+// =============================================
+
+function scrollToSection(id) {
+
+let element = document.getElementById(id);
+
+if(element) {
+
+element.scrollIntoView({
+behavior:"smooth"
+});
+
+}
+
+}
+
+// =============================================
+// INITIALIZE WEBSITE
+// =============================================
+
+$(document).ready(function() {
+
+renderProducts();
+
+renderFlavours();
+
+renderServices();
+
+renderCourses();
+
+renderTestimonials();
+
+renderFAQs();
+
+renderCart();
+
+updateCustomPreview();
+
+});
+
+</script>
+
+</body>
+</html>
+
+<!-- =====================================================
+     SWEET CRUMBS PREMIUM WEBSITE EXPANSION
+     PRODUCT SHOWCASE + SPECIAL COLLECTIONS + SERVICES
+====================================================== -->
+
+<style>
+
+/* PREMIUM PRODUCT EXPANSION */
+
+.premium-section {
+padding:100px 0;
+background:#fffaf4;
+}
+
+.premium-heading {
+text-align:center;
+margin-bottom:55px;
+}
+
+.premium-heading small {
+color:#bd9059;
+letter-spacing:4px;
+font-weight:800;
+text-transform:uppercase;
+}
+
+.premium-heading h2 {
+font-family:'Playfair Display',serif;
+font-size:45px;
+color:#4c2e25;
+margin:15px 0;
+}
+
+.premium-heading p {
+color:#88756b;
+font-size:14px;
+line-height:2;
+max-width:650px;
+margin:auto;
+}
+
+.premium-product-grid {
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:25px;
+}
+
+.premium-product {
+background:white;
+border-radius:20px;
+overflow:hidden;
+box-shadow:0 10px 35px rgba(76,46,37,.08);
+transition:.4s;
+}
+
+.premium-product:hover {
+transform:translateY(-10px);
+box-shadow:0 20px 45px rgba(76,46,37,.15);
+}
+
+.premium-product img {
+height:260px;
+width:100%;
+object-fit:cover;
+}
+
+.premium-product-info {
+padding:25px;
+}
+
+.premium-product-info h3 {
+font-family:'Playfair Display',serif;
+font-size:25px;
+color:#4c2e25;
+margin-bottom:12px;
+}
+
+.premium-product-info p {
+font-size:13px;
+line-height:1.9;
+color:#88756b;
+}
+
+.premium-product-price {
+display:flex;
+justify-content:space-between;
+align-items:center;
+margin-top:20px;
+}
+
+.premium-product-price strong {
+color:#bd9059;
+font-size:19px;
+}
+
+.premium-tag {
+display:inline-block;
+background:#f7e8df;
+color:#8b5844;
+padding:7px 14px;
+border-radius:30px;
+font-size:10px;
+font-weight:800;
+margin-bottom:13px;
+}
+
+.premium-add {
+background:#4c2e25;
+color:white;
+border:0;
+border-radius:30px;
+padding:12px 19px;
+font-size:11px;
+font-weight:700;
+}
+
+.premium-add:hover {
+background:#bd9059;
+}
+
+/* COLLECTION BANNER */
+
+.collection-banner {
+padding:80px 0;
+background:#4c2e25;
+color:white;
+}
+
+.collection-grid {
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:35px;
+align-items:center;
+}
+
+.collection-grid img {
+width:100%;
+height:430px;
+object-fit:cover;
+border-radius:20px;
+}
+
+.collection-text small {
+color:#e4b879;
+letter-spacing:4px;
+font-weight:700;
+}
+
+.collection-text h2 {
+font-family:'Playfair Display',serif;
+font-size:48px;
+margin:20px 0;
+line-height:1.2;
+}
+
+.collection-text p {
+font-size:14px;
+line-height:2;
+color:#eadbd2;
+margin-bottom:25px;
+}
+
+/* PRODUCT BENEFITS */
+
+.benefit-grid {
+display:grid;
+grid-template-columns:repeat(4,1fr);
+gap:20px;
+}
+
+.benefit-item {
+padding:30px 20px;
+background:white;
+border-radius:15px;
+text-align:center;
+border:1px solid #eddfd4;
+}
+
+.benefit-item span {
+font-size:38px;
+display:block;
+margin-bottom:15px;
+}
+
+.benefit-item h3 {
+font-family:'Playfair Display',serif;
+font-size:19px;
+color:#4c2e25;
+margin-bottom:10px;
+}
+
+.benefit-item p {
+font-size:12px;
+line-height:1.8;
+color:#88756b;
+}
+
+/* EXPERIENCE SECTION */
+
+.experience-section {
+background:#f8eae5;
+padding:90px 0;
+}
+
+.experience-grid {
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:25px;
+}
+
+.experience-card {
+background:white;
+border-radius:18px;
+overflow:hidden;
+transition:.3s;
+}
+
+.experience-card:hover {
+transform:translateY(-8px);
+}
+
+.experience-card img {
+width:100%;
+height:220px;
+object-fit:cover;
+}
+
+.experience-content {
+padding:25px;
+}
+
+.experience-content h3 {
+font-family:'Playfair Display',serif;
+font-size:23px;
+color:#4c2e25;
+margin-bottom:12px;
+}
+
+.experience-content p {
+font-size:13px;
+line-height:1.9;
+color:#88756b;
+}
+
+.experience-content a {
+display:inline-block;
+margin-top:17px;
+color:#bd9059;
+font-weight:800;
+font-size:12px;
+}
+
+/* PACKAGES */
+
+.package-grid {
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:25px;
+}
+
+.package-card {
+background:white;
+padding:35px;
+border-radius:20px;
+border:1px solid #eddfd4;
+text-align:center;
+transition:.3s;
+}
+
+.package-card:hover {
+box-shadow:0 15px 35px rgba(76,46,37,.12);
+transform:translateY(-5px);
+}
+
+.package-card h3 {
+font-family:'Playfair Display',serif;
+font-size:25px;
+color:#4c2e25;
+}
+
+.package-card .package-price {
+font-size:28px;
+color:#bd9059;
+font-weight:800;
+margin:20px 0;
+}
+
+.package-card ul {
+list-style:none;
+text-align:left;
+margin:25px 0;
+}
+
+.package-card li {
+font-size:12px;
+padding:10px 0;
+border-bottom:1px solid #f0e6df;
+color:#77665e;
+}
+
+.package-card li:before {
+content:"✓ ";
+color:#bd9059;
+font-weight:900;
+}
+
+/* BAKING EXPERIENCE */
+
+.learning-grid {
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:40px;
+align-items:center;
+}
+
+.learning-grid img {
+width:100%;
+height:430px;
+object-fit:cover;
+border-radius:20px;
+}
+
+.learning-content h2 {
+font-family:'Playfair Display',serif;
+font-size:43px;
+color:#4c2e25;
+margin:18px 0;
+}
+
+.learning-content p {
+font-size:14px;
+line-height:2;
+color:#88756b;
+}
+
+.learning-points {
+margin:20px 0;
+}
+
+.learning-points div {
+padding:12px 0;
+font-size:13px;
+border-bottom:1px solid #eddfd4;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:900px) {
+.premium-product-grid,
+.experience-grid,
+.package-grid {
+grid-template-columns:repeat(2,1fr);
+}
+
+.benefit-grid {
+grid-template-columns:repeat(2,1fr);
+}
+}
+
+@media(max-width:600px) {
+.premium-product-grid,
+.experience-grid,
+.package-grid,
+.collection-grid,
+.learning-grid {
+grid-template-columns:1fr;
+}
+
+.premium-heading h2 {
+font-size:34px;
+}
+
+.collection-text h2,
+.learning-content h2 {
+font-size:35px;
+}
+
+.benefit-grid {
+grid-template-columns:1fr 1fr;
+}
+
+.collection-grid img,
+.learning-grid img {
+height:280px;
+}
+}
+
+</style>
+
+<!-- PREMIUM COLLECTION -->
+
+<section class="premium-section" id="premiumCollection">
+
+<div class="container">
+
+<div class="premium-heading">
+
+<small>Our Special Selection</small>
+
+<h2>Discover The Sweetest Creations</h2>
+
+<p>
+Every creation at Sweet Crumbs is designed to bring
+happiness to your table. Explore our delightful range
+of handcrafted bakery products, made for everyday
+moments and extraordinary celebrations.
+</p>
+
+</div>
+
+<div class="premium-product-grid">
+
+<div class="premium-product">
+<img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=700" alt="Luxury chocolate cake">
+<div class="premium-product-info">
+<span class="premium-tag">SIGNATURE COLLECTION</span>
+<h3>Luxury Chocolate Cake</h3>
+<p>
+Experience layers of soft chocolate sponge,
+smooth chocolate cream and rich chocolate
+ganache. A wonderful choice for birthdays,
+anniversaries and chocolate lovers.
+</p>
+<div class="premium-product-price">
+<strong>Rs. 2,500</strong>
+<button class="premium-add" onclick="addToCart(1)">ADD TO BAG +</button>
+</div>
+</div>
+</div>
+
+<div class="premium-product">
+<img src="https://images.unsplash.com/photo-1586788680434-30d324b2d46f?w=700" alt="Red velvet cake">
+<div class="premium-product-info">
+<span class="premium-tag">CUSTOMER FAVOURITE</span>
+<h3>Red Velvet Delight</h3>
+<p>
+A beautiful red velvet creation with a delicate
+texture and creamy frosting. Perfect for
+romantic celebrations and special occasions.
+</p>
+<div class="premium-product-price">
+<strong>Rs. 2,200</strong>
+<button class="premium-add" onclick="addToCart(3)">ADD TO BAG +</button>
+</div>
+</div>
+</div>
+
+<div class="premium-product">
+<img src="https://images.unsplash.com/photo-1533134242443-d4fd215305ad?w=700" alt="Blueberry cheesecake">
+<div class="premium-product-info">
+<span class="premium-tag">PREMIUM DESSERT</span>
+<h3>Blueberry Cheesecake</h3>
+<p>
+Smooth cheesecake with a creamy texture
+and a delightful blueberry topping.
+An elegant dessert for every occasion.
+</p>
+<div class="premium-product-price">
+<strong>Rs. 450</strong>
+<button class="premium-add" onclick="addToCart(8)">ADD TO BAG +</button>
+</div>
+</div>
+</div>
+
+<div class="premium-product">
+<img src="https://images.unsplash.com/photo-1551024506-0bccd828d307?w=700" alt="Fresh chocolate donuts">
+<div class="premium-product-info">
+<span class="premium-tag">FRESHLY PREPARED</span>
+<h3>Chocolate Donuts</h3>
+<p>
+Soft, fluffy donuts finished with delicious
+chocolate glaze. A delightful companion
+for your tea, coffee or afternoon break.
+</p>
+<div class="premium-product-price">
+<strong>Rs. 120</strong>
+<button class="premium-add" onclick="addToCart(12)">ADD TO BAG +</button>
+</div>
+</div>
+</div>
+
+<div class="premium-product">
+<img src="https://images.unsplash.com/photo-1509365465985-25d11c17e812?w=700" alt="Cinnamon rolls">
+<div class="premium-product-info">
+<span class="premium-tag">BAKERY SPECIAL</span>
+<h3>Classic Cinnamon Rolls</h3>
+<p>
+Enjoy soft rolled pastry with aromatic
+cinnamon flavour and sweet icing.
+A comforting bakery treat for any time.
+</p>
+<div class="premium-product-price">
+<strong>Rs. 180</strong>
+<button class="premium-add" onclick="addToCart(14)">ADD TO BAG +</button>
+</div>
+</div>
+</div>
+
+<div class="premium-product">
+<img src="https://images.unsplash.com/photo-1499636136210-6f4ee915583e?w=700" alt="Chocolate chip cookies">
+<div class="premium-product-info">
+<span class="premium-tag">DAILY FAVOURITE</span>
+<h3>Chocolate Chip Cookies</h3>
+<p>
+Delightfully crunchy cookies with
+chocolate chips. Perfect for sharing,
+gifting and enjoying with your favourite drink.
+</p>
+<div class="premium-product-price">
+<strong>Rs. 250</strong>
+<button class="premium-add" onclick="addToCart(19)">ADD TO BAG +</button>
+</div>
+</div>
+</div>
+
+<div class="premium-product">
+<img src="https://images.unsplash.com/photo-1607958996333-41aef7caefaa?w=700" alt="Blueberry muffins">
+<div class="premium-product-info">
+<span class="premium-tag">FRESHLY BAKED</span>
+<h3>Blueberry Muffins</h3>
+<p>
+Soft and tender muffins with blueberry
+flavour. A lovely treat for breakfast,
+tea breaks and afternoon snacks.
+</p>
+<div class="premium-product-price">
+<strong>Rs. 150</strong>
+<button class="premium-add" onclick="addToCart(17)">ADD TO BAG +</button>
+</div>
+</div>
+</div>
+
+<div class="premium-product">
+<img src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?w=700" alt="Butter croissant">
+<div class="premium-product-info">
+<span class="premium-tag">FRENCH INSPIRED</span>
+<h3>Butter Croissants</h3>
+<p>
+Golden, flaky and beautifully layered
+pastries for customers who enjoy
+classic bakery favourites.
+</p>
+<div class="premium-product-price">
+<strong>Rs. 160</strong>
+<button class="premium-add" onclick="addToCart(15)">ADD TO BAG +</button>
+</div>
+</div>
+</div>
+
+<div class="premium-product">
+<img src="https://images.unsplash.com/photo-1535254973040-607b474cb50d?w=700" alt="Celebration cake">
+<div class="premium-product-info">
+<span class="premium-tag">CELEBRATION SPECIAL</span>
+<h3>Designer Celebration Cake</h3>
+<p>
+A personalized cake created according
+to your preferred colours, theme and
+special celebration requirements.
+</p>
+<div class="premium-product-price">
+<strong>From Rs. 3,000</strong>
+<button class="premium-add" onclick="scrollToSection('custom')">CUSTOMIZE</button>
+</div>
+</div>
+</div>
+
+</div>
+</div>
+</section>
+
+<!-- PREMIUM COLLECTION BANNER -->
+
+<section class="collection-banner">
+
+<div class="container collection-grid">
+
+<div class="collection-text">
+
+<small>THE SWEET CRUMBS EXPERIENCE</small>
+
+<h2>More Than A Cake. A Beautiful Memory.</h2>
+
+<p>
+From your first birthday to your biggest achievements,
+we create beautiful bakery experiences that make
+your celebrations memorable.
+
+Choose your favourite flavours, select your design
+and let us bring your ideas to life.
+</p>
+
+<button class="primary-btn" onclick="scrollToSection('custom')">
+Create Your Cake
+</button>
+
+</div>
+
+<img src="https://images.unsplash.com/photo-1535254973040-607b474cb50d?w=900" alt="Beautiful designer cake">
+
+</div>
+</section>
+
+<!-- WHY CHOOSE US -->
+
+<section class="premium-section">
+
+<div class="container">
+
+<div class="premium-heading">
+
+<small>Why Sweet Crumbs?</small>
+
+<h2>A Bakery Experience You Will Love</h2>
+
+<p>
+We combine delicious products, creative designs,
+customer service and practical learning in one place.
+</p>
+
+</div>
+
+<div class="benefit-grid">
+
+<div class="benefit-item">
+<span>🥐</span>
+<h3>Fresh Bakery Items</h3>
+<p>A wide variety of bakery products prepared for our customers.</p>
+</div>
+
+<div class="benefit-item">
+<span>🎂</span>
+<h3>Custom Creations</h3>
+<p>Personalized cakes designed around your ideas and occasions.</p>
+</div>
+
+<div class="benefit-item">
+<span>👩‍🍳</span>
+<h3>Learn Baking</h3>
+<p>Practical baking lessons for beginners and aspiring professionals.</p>
+</div>
+
+<div class="benefit-item">
+<span>🚚</span>
+<h3>Home Delivery</h3>
+<p>Convenient delivery options for selected locations.</p>
+</div>
+
+<div class="benefit-item">
+<span>🎁</span>
+<h3>Gift Collections</h3>
+<p>Thoughtful bakery hampers for your loved ones.</p>
+</div>
+
+<div class="benefit-item">
+<span>💍</span>
+<h3>Event Services</h3>
+<p>Special bakery arrangements for weddings and celebrations.</p>
+</div>
+
+<div class="benefit-item">
+<span>🍪</span>
+<h3>Many Varieties</h3>
+<p>Explore cakes, cookies, pastries, breads and desserts.</p>
+</div>
+
+<div class="benefit-item">
+<span>💝</span>
+<h3>Personalized Service</h3>
+<p>Customer-focused assistance for orders and special requests.</p>
+</div>
+
+</div>
+</div>
+</section>
+
+<!-- SPECIAL OCCASION EXPERIENCES -->
+
+<section class="experience-section">
+
+<div class="container">
+
+<div class="premium-heading">
+
+<small>Celebrate With Us</small>
+
+<h2>Every Occasion Deserves Something Sweet</h2>
+
+<p>
+Make every celebration extra special with our
+bakery products and event services.
+</p>
+
+</div>
+
+<div class="experience-grid">
+
+<div class="experience-card">
+<img src="https://images.unsplash.com/photo-1464349095431-e9a21285b5f3?w=700" alt="Birthday cake">
+<div class="experience-content">
+<h3>Birthday Celebrations</h3>
+<p>
+Celebrate another beautiful year with customized
+birthday cakes, cupcakes, cookies and party
+dessert packages.
+</p>
+<a href="#booking">Plan A Birthday →</a>
+</div>
+</div>
+
+<div class="experience-card">
+<img src="https://images.unsplash.com/photo-1535254973040-607b474cb50d?w=700" alt="Wedding cake">
+<div class="experience-content">
+<h3>Wedding Celebrations</h3>
+<p>
+Make your wedding more memorable with elegant
+tiered cakes, dessert tables and customized
+bakery arrangements.
+</p>
+<a href="#booking">Plan A Wedding →</a>
+</div>
+</div>
+
+<div class="experience-card">
+<img src="https://images.unsplash.com/photo-1511988617509-a57c8a288659?w=700" alt="Party desserts">
+<div class="experience-content">
+<h3>Corporate Events</h3>
+<p>
+Add something special to meetings, business
+events and office celebrations with bakery
+gift boxes and catering.
+</p>
+<a href="#booking">Plan An Event →</a>
+</div>
+</div>
+
+<div class="experience-card">
+<img src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?w=700" alt="Baking class">
+<div class="experience-content">
+<h3>Learn Professional Baking</h3>
+<p>
+Develop practical skills through our baking
+courses, guided workshops and cake
+decoration lessons.
+</p>
+<a href="#academy">Explore Courses →</a>
+</div>
+</div>
+
+<div class="experience-card">
+<img src="https://images.unsplash.com/photo-1499636136210-6f4ee915583e?w=700" alt="Bakery gift box">
+<div class="experience-content">
+<h3>Bakery Gift Hampers</h3>
+<p>
+Surprise your loved ones with beautifully
+arranged cookies, brownies, cupcakes
+and sweet treats.
+</p>
+<a href="#services">Explore Gift Services →</a>
+</div>
+</div>
+
+<div class="experience-card">
+<img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?w=700" alt="Fresh bakery bread">
+<div class="experience-content">
+<h3>Bulk Bakery Supply</h3>
+<p>
+Enquire about bulk bakery products for
+cafes, offices, events and other
+business requirements.
+</p>
+<a href="#booking">Request A Quotation →</a>
+</div>
+</div>
+
+</div>
+</div>
+</section>
+
+<!-- CELEBRATION PACKAGES -->
+
+<section class="premium-section">
+
+<div class="container">
+
+<div class="premium-heading">
+
+<small>Special Packages</small>
+
+<h2>Choose Your Celebration Package</h2>
+
+<p>
+Convenient bakery packages for different
+occasions and customer requirements.
+</p>
+
+</div>
+
+<div class="package-grid">
+
+<div class="package-card">
+
+<span class="premium-tag">BASIC PACKAGE</span>
+
+<h3>Sweet Moments</h3>
+
+<div class="package-price">Rs. 2,500</div>
+
+<ul>
+<li>One 1 kg standard cake</li>
+<li>Six assorted cupcakes</li>
+<li>Basic cake decoration</li>
+<li>Personalized cake message</li>
+<li>Gift packaging</li>
+</ul>
+
+<button class="primary-btn" onclick="sendWhatsApp('Hello! I am interested in the Sweet Moments package.')">
+Enquire Now
+</button>
+
+</div>
+
+<div class="package-card">
+
+<span class="premium-tag">POPULAR PACKAGE</span>
+
+<h3>Grand Celebration</h3>
+
+<div class="package-price">Rs. 4,500</div>
+
+<ul>
+<li>One 2 kg standard cake</li>
+<li>Twelve assorted cupcakes</li>
+<li>Ten chocolate cookies</li>
+<li>Customized decoration</li>
+<li>Celebration gift box</li>
+</ul>
+
+<button class="primary-btn" onclick="sendWhatsApp('Hello! I am interested in the Grand Celebration package.')">
+Enquire Now
+</button>
+
+</div>
+
+<div class="package-card">
+
+<span class="premium-tag">PREMIUM PACKAGE</span>
+
+<h3>Luxury Celebration</h3>
+
+<div class="package-price">Rs. 7,500</div>
+
+<ul>
+<li>One 3 kg customized cake</li>
+<li>Twenty assorted cupcakes</li>
+<li>Twenty cookies</li>
+<li>Ten brownies</li>
+<li>Premium dessert arrangement</li>
+</ul>
+
+<button class="primary-btn" onclick="sendWhatsApp('Hello! I am interested in the Luxury Celebration package.')">
+Enquire Now
+</button>
+
+</div>
+
+</div>
+
+<p style="text-align:center;font-size:11px;color:#88756b;margin-top:25px">
+Package prices are illustrative and may vary according to design,
+product availability and customer requirements.
+</p>
+
+</div>
+</section>
+
+<!-- BAKING EDUCATION -->
+
+<section class="premium-section" style="background:white">
+
+<div class="container learning-grid">
+
+<img src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?w=900" alt="Practical bakery training">
+
+<div class="learning-content">
+
+<div class="eyebrow">Sweet Crumbs Baking Academy</div>
+
+<h2>Don't Just Enjoy Bakery. Learn To Create It.</h2>
+
+<p>
+Our bakery is also a learning destination.
+We provide practical opportunities for
+customers who want to understand baking,
+develop new skills and explore their creativity.
+</p>
+
+<div class="learning-points">
+
+<div>🍰 Basic cake preparation and baking</div>
+
+<div>🧁 Cupcake making and decoration</div>
+
+<div>🥐 Pastry and croissant preparation</div>
+
+<div>🍪 Cookies and biscuit making</div>
+
+<div>🎂 Professional cake decoration</div>
+
+<div>🏪 Introduction to bakery business skills</div>
+
+</div>
+
+<button class="primary-btn" onclick="scrollToSection('academy')">
+Explore Baking Academy
+</button>
+
+</div>
+
+</div>
+</section>
+
+<!-- ADDITIONAL CUSTOMER SERVICES -->
+
+<section class="premium-section">
+
+<div class="container">
+
+<div class="premium-heading">
+
+<small>More Ways To Enjoy Sweet Crumbs</small>
+
+<h2>Additional Customer Services</h2>
+
+<p>
+We want to make ordering, learning and celebrating
+as convenient as possible.
+</p>
+
+</div>
+
+<div class="service-grid">
+
+<div class="service-card">
+<div class="emoji">🎨</div>
+<h3>Personalized Cake Design</h3>
+<p>Choose colours, themes, flavours and decoration styles for your cake.</p>
+<div class="price">Price based on design</div>
+</div>
+
+<div class="service-card">
+<div class="emoji">📦</div>
+<h3>Corporate Gift Boxes</h3>
+<p>Customized bakery gift boxes for staff, clients and business celebrations.</p>
+<div class="price">From Rs. 800</div>
+</div>
+
+<div class="service-card">
+<div class="emoji">🧁</div>
+<h3>Kids Baking Workshops</h3>
+<p>Supervised, age-appropriate baking activities for children and families.</p>
+<div class="price">From Rs. 1,000</div>
+</div>
+
+<div class="service-card">
+<div class="emoji">🍞</div>
+<h3>Fresh Bread Subscription</h3>
+<p>Enquire about scheduled fresh bread orders for homes and offices.</p>
+<div class="price">Custom quotation</div>
+</div>
+
+<div class="service-card">
+<div class="emoji">🎪</div>
+<h3>Event Bakery Stall</h3>
+<p>Special bakery counters for selected events and celebrations.</p>
+<div class="price">Custom quotation</div>
+</div>
+
+<div class="service-card">
+<div class="emoji">📚</div>
+<h3>Recipe Learning Sessions</h3>
+<p>Guided practical sessions covering selected bakery recipes and techniques.</p>
+<div class="price">From Rs. 1,000</div>
+</div>
+
+</div>
+</div>
+</section>
+
+<script>
+
+// ==========================================
+// PREMIUM COLLECTION INTERACTIONS
+// ==========================================
+
+console.log("Sweet Crumbs Premium Expansion Loaded");
+
+// Scroll reveal animation
+const revealElements = document.querySelectorAll(
+".premium-product, .benefit-item, .experience-card, .package-card"
+);
+
+if("IntersectionObserver" in window) {
+
+const revealObserver = new IntersectionObserver(
+(entries,observer) => {
+
+entries.forEach(entry => {
+
+if(entry.isIntersecting) {
+
+entry.target.style.opacity = "1";
+entry.target.style.transform = "translateY(0)";
+
+observer.unobserve(entry.target);
+
+}
+
+});
+
+},
+{
+threshold:0.12
+}
+);
+
+revealElements.forEach(element => {
+
+element.style.opacity = "0";
+element.style.transform = "translateY(25px)";
+element.style.transition = "opacity .7s ease, transform .7s ease";
+
+revealObserver.observe(element);
+
+});
+
+}
+
+// Smooth link interaction
+document.querySelectorAll('a[href^="#"]').forEach(link => {
+
+link.addEventListener("click",function(event) {
+
+const target = document.querySelector(
+this.getAttribute("href")
+);
+
+if(target) {
+
+event.preventDefault();
+
+target.scrollIntoView({
+behavior:"smooth"
+});
+
+}
+
+});
+
+});
+
+</script>
